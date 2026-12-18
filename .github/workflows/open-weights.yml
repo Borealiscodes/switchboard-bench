@@ -22,7 +22,7 @@ jobs:
       - name: Install CPU-only PyTorch and Transformers
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install --index-url https://pytorch.org torch
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
           python3 -m pip install transformers
 
       - name: Run FP32, INT8, and post-hoc ternary switchboard comparison

@@ -1,0 +1,1 @@
+{"commit": "e7c3a8e", "frame_benchmark": {"frames": 48, "max_frame_bytes": 1441, "records": 1000, "tamper_rejected": true, "wire_efficiency_milli": 959}, "oracle_parity": {"crc32_vector_ok": true, "q16_saturation_ok": true, "seeds_checked": 64}, "phase": 2}

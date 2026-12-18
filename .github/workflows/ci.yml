@@ -47,3 +47,11 @@ jobs:
 
       - name: Run Python Phase 2 parity & 1450 B framing check
         run: python3 src/run_phase2.py
+
+      - name: Audit ternary_oracle for soft-float symbols
+        run: |
+          if nm -u crates/ternary_oracle/target/release/libternary_oracle.rlib 2>/dev/null | grep -E "(__adddf3|__subdf3|__muldf3|__divdf3|__addsf3|__subsf3|__mulsf3|__divsf3)"; then
+            echo "ERROR: soft-float symbol detected"
+            exit 1
+          fi
+          echo "PASS: zero soft-float symbols"

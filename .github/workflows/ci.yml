@@ -1,0 +1,28 @@
+name: switchboard-bench CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  phase1-stdlib:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline Phase 1 unit tests & zero-float AST audit
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run Phase 1 fixture benchmark
+        run: python3 src/run_phase1.py --fixtures data/fixtures.jsonl --stdlib-only

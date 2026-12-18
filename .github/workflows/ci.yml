@@ -26,3 +26,24 @@ jobs:
 
       - name: Run Phase 1 fixture benchmark
         run: python3 src/run_phase1.py --fixtures data/fixtures.jsonl --stdlib-only
+
+  phase2-oracle-and-framing:
+    needs: phase1-stdlib
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust ternary_oracle release tests
+        run: cargo test --manifest-path crates/ternary_oracle/Cargo.toml --release
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python Phase 2 parity & 1450 B framing check
+        run: python3 src/run_phase2.py

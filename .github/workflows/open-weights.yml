@@ -1,0 +1,29 @@
+name: open-weights-switchboard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qwen05b-cpu-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU-only PyTorch and Transformers
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://pytorch.org torch
+          python3 -m pip install transformers
+
+      - name: Run FP32, INT8, and post-hoc ternary switchboard comparison
+        run: python3 scripts/run_open_weights.py

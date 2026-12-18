@@ -32,7 +32,8 @@ def build_prompt(case: Dict[str, object], labels: Sequence[str]) -> str:
         fields = cand.get("fields", {})
         title = fields.get("title", "") if isinstance(fields, dict) else str(fields)
         lines.append(f"{label}: {title} | {cand.get('body', '')}")
-    lines.append(f"{UNESTABLISHED}: no option matches the query")
+    abstain_label = chr(ord("A") + len(labels))
+    lines.append(f"{abstain_label}: {UNESTABLISHED} (no option matches the query)")
     lines.append("Answer:")
     return "\n".join(lines)
 
@@ -85,11 +86,12 @@ def eval_torch_arm(
         id_by_label = {label: str(c["id"]) for label, c in zip(labels, cands)}
         prompt = build_prompt(case, labels)
 
-        options = labels + [UNESTABLISHED]
+        abstain_label = chr(ord("A") + len(labels))
+        options = labels + [abstain_label]
         best_opt = max(
             options, key=lambda opt: score_label_logprob(model, tokenizer, prompt, opt)
         )
-        selected = UNESTABLISHED if best_opt == UNESTABLISHED else id_by_label[best_opt]
+        selected = UNESTABLISHED if best_opt == abstain_label else id_by_label[best_opt]
         expected = str(case["expected"])
 
         if selected == expected:
